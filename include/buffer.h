@@ -1,5 +1,5 @@
-#ifndef CALC_H
-#define CALC_H
+#ifndef BUFFER_H
+#define BUFFER_H
 
 
 #endif
