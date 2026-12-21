@@ -4,7 +4,7 @@ CFLAGS  := -Wall -Wextra -std=c11 -Iinclude -g
 SRC     := $(wildcard src/*.c)
 OBJ     := $(SRC:src/%.c=build/%.o)
 HEADERS := $(wildcard include/*.h)
-TARGET  := minivim
+TARGET  := minivim #later we run "./minivim <filename>" in the terminal
 
 .PHONY: all debug clean
 
