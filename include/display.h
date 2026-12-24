@@ -1,5 +1,5 @@
-#ifndef DISPLAY_H
-#define DISPLAY_H
+#ifndef Display_H
+#define Display_H
 
 #include <stddef.h>
 #include "vim_io.h"
