@@ -4,6 +4,7 @@
 #include "util.h"
 #include<limits.h>
 #include<stdlib.h>
+#include<stdio.h>
 #include<string.h>
 
 
@@ -18,8 +19,26 @@ if(e->filename==NULL)
 {return -1;}
 
 buffer_init(&(e->buf));
-undo_init(&(e->undo));
+undo_init(&(e->undo)); 
+
 
 return 0;
 
+}
+
+void editor_free(Editor *e){
+free(&(e->buf));
+free(&(e->undo));
+free(e->filename);
+}
+
+void editor_set_message(Editor *e, const char *msg ){
+    snprintf(e->message,128 , "%s", msg );
+}
+
+void editor_clamp_cursor(Editor *e){
+e->row = (e->buf.count -1);  int x=buffer_line_len(&e->buf , e->row); 
+if (e-> mode ==0) e->col = x-1;
+else if (e-> mode ==1) e->col = x;
+else if (e->buf.is_empty == 1) e->col = 0;
 }

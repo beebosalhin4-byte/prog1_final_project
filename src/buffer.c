@@ -6,7 +6,7 @@
 
 void buffer_init(Buffer*b)
 {
-if (b == NULL)
+if (b == NULL) 
   return;
 b->lines = NULL;
 b->count = 0;
