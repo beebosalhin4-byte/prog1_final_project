@@ -1,5 +1,5 @@
-#ifndef editor_H
-#define editor_H
+#ifndef Editor_H
+#define Editor_H
 #include "buffer.h"
 #include "undo.h"
 
