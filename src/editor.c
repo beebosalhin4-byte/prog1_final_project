@@ -27,8 +27,8 @@ return 0;
 }
 
 void editor_free(Editor *e){
-free(&(e->buf));
-free(&(e->undo));
+buffer_free(&(e->buf));
+undo_free(&(e->undo));
 free(e->filename);
 }
 
@@ -37,8 +37,14 @@ void editor_set_message(Editor *e, const char *msg ){
 }
 
 void editor_clamp_cursor(Editor *e){
-e->row = (e->buf.count -1);  int x=buffer_line_len(&e->buf , e->row); 
-if (e-> mode ==0) e->col = x-1;
-else if (e-> mode ==1) e->col = x;
-else if (e->buf.is_empty == 1) e->col = 0;
+if (e-> row <0 ) e-> row =0 ;
+if ((e-> row) >= (e->buf.count) ) e-> row = (e->buf.count) -1 ;
+int len=buffer_line_len(&(e->buf) , e-> row);
+int max= len; //INSERT MODE 
+
+if((e-> mode == 0) && len >0) //NORMAL MODE
+max= len-1;
+
+if (e->col <0 ) e->col =0 ;
+else if(e->col > max) e->col =max;
 }

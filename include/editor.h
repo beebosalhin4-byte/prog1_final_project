@@ -4,18 +4,18 @@
 #include "undo.h"
 
 typedef struct {
-Buffer buf;
-int row, col;
-int want_col;
-int mode;
-char* filename;
-char message [128];
-char cmd[64]; int cmd_len ;
-int top_row , left_col;
-int pending_d;
-int modified;
-int quit;
-UndoState undo;
+Buffer buf; // the text of the file , buf is a strut buffer type
+int row, col;  //the cursor position
+int want_col;  //we need it in the keys j and k in NORMAL_MODE
+int mode; // normal , insert or command
+char* filename; //store the file name
+char message [128]; //any message you want to print to the user in the screen
+char cmd[64]; int cmd_len ; //what has been typed after :
+int top_row , left_col; //scroll offset
+int pending_d; //see if the comand is one d or dd
+int modified; // 1 if the text has been changed
+int quit; // when 1 the loop stops
+UndoState undo; //undo/ redo data, undo is a strut undostate type
 }Editor ;
 
 int editor_init( Editor *e , const char *filename); //Sets every field to a safe start value; copies filename with util_strdup; calls
