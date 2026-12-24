@@ -1,5 +1,6 @@
 #include "undo.h"
 #include "buffer.h"
+#define UNDO_MAX_LEVELS 200
 
 #include<limits.h>
 #include<stdlib.h>
