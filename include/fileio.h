@@ -1,5 +1,5 @@
-#ifndef FILEIO_H
-#define FILEIO_H
+#ifndef Fileio_H
+#define Fileio_H
 
 #include "include/buffer.h"
 
