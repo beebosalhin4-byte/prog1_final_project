@@ -1,7 +1,7 @@
 #ifndef Undo_H
 #define Undo_H
 
-#include "Buffer.h"
+#include "buffer.h"
 
 typedef struct {
     Buffer buf;       
