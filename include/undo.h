@@ -44,6 +44,6 @@ void undo_commit(UndoState *u); //called when esc is used to return to normal mo
 int  undo_undo(UndoState *u, Buffer *b, int *row, int *col); //called on u in normal mode & returns 0 done, 1 empty, -1 error
 int  undo_redo(UndoState *u, Buffer *b, int *row, int *col); //called on CTRL-r in normal mode & returns 0 done, 1 empty, -1 error
 void undo_mark_saved(UndoState *u); // called after :w writes the file successfully
-int  undo_is_modified(const UndoState *u);// called when checking/displaying modified status (e.g., [+] or :q warning)
+int  undo_is_modified(const UndoState *u);// called when checking/displaying modified status
 
 #endif
