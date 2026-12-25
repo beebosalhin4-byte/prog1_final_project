@@ -2,6 +2,9 @@
 #define Editor_H
 #include "buffer.h"
 #include "undo.h"
+#define MODE_NORMAL 0
+#define MODE_INSERT 1
+#define MODE_COMMAND 2
 
 typedef struct {
 Buffer buf; // the text of the file , buf is a strut buffer type
