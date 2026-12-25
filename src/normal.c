@@ -1,6 +1,7 @@
 #include "editor.h"
 #include "undo.h"
 #include "buffer.h"
+#include "vim_io.h"
 #include<limits.h>
 #include<math.h>
 #include<stdlib.h>
@@ -103,7 +104,7 @@ e->want_col=e->col;}
 break;
 }
 
-case (18) :{
+case VIM_KEY_CTRL_R :{
 if(undo_redo(&(e->undo),&(e->buf),&(e->row) ,&(e->col)) == -1)
 editor_set_message(e, "Already at newest change");
 else{editor_clamp_cursor(e);
