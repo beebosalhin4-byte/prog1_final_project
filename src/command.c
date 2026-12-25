@@ -23,7 +23,8 @@ if(file_save(e->filename , &e->buf , msg , (int)sizeof msg) != 0)
   editor_set_message(e , msg);
   return -1;
 }
-e->modified = 0;
+undo_mark_saved(&(e->undo));
+e->modified = undo_is_modified(&(e->undo));
 snprintf(msg , sizeof msg , "\"%.90s\" written" , e->filename);
 editor_set_message(e , msg);
 return 0;
