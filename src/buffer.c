@@ -167,10 +167,10 @@ return 0;
 
 int buffer_split_line(Buffer*b , int row , int col)
 {
-if(!valid_row(b , row) || col < 0 || col > b->lines[row].len)
-  return -1;
-if(buffer_insert_line(b, row + 1 , b->lines[row].text + col) != 0)
-  return -1;
+  if(!valid_row(b , row) || col < 0 || col > b->lines[row].len)
+    return -1;
+  if(buffer_insert_line(b, row + 1 , b->lines[row].text + col) != 0)
+    return -1;
   b->lines[row].text[col] = '\0';
   b->lines[row].len = col;
   return 0;
