@@ -17,26 +17,35 @@
 
 
 int main(int argc, char **argv){
-    if (argc < 2 ){ printf("usage : no file to load ");  return -1;}
 
-    else { char text[245]; Editor *e, ed ; e=&ed; editor_init(e, argv[1]);
-    if(file_load(argv[1], &(e->buf), text , 245)==-1) {editor_free(e); return -1;} 
+    if (argc < 2 ){ printf("Usage : minivim <filename>\n");  return -1;}
+    char err[245];
+    Editor *e, ed ; e=&ed; 
 
-    else{
+    
+    if(editor_init(e, argv[1])==-1) return 1;
 
-    while(e->quit !=1)
+    int res=file_load(argv[1], &(e->buf), err , 245);
+
+    if(res==-1) {editor_free(e); return 1;} 
+    if (res==1) {editor_set_message(e, "New File");}
+    
+    while(!(e->quit))
     {
     display_scroll_to_cursor(e);
     display_draw(e);
     int key= read_key();
-    if(e-> mode == MODE_NORMAL) normal_handle_key(e , key);
-    if(e-> mode == MODE_INSERT) insert_handle_key(e ,key);
-    if(e-> mode == MODE_COMMAND) command_handle_key(e ,key);
+    
+    if(e-> mode == MODE_NORMAL)
+     normal_handle_key(e , key);
+
+    else if(e-> mode == MODE_INSERT) 
+     insert_handle_key(e ,key);
+
+    else if(e-> mode == MODE_COMMAND) 
+     command_handle_key(e ,key);
     }
     editor_free(e);
     return 0;
-    }
-    }
 
-    return 0;
 }
