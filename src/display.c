@@ -5,8 +5,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#define DISPLAY_ROWS 10 //24 previously
-#define DISPLAY_COLS 80
 
 //e->left_col and e->top_row are the buffer indeces on the edges of the screen
 //e->col and e->row are the cursor jump
@@ -48,17 +46,19 @@ static int clamp_int(int v, int lo, int hi) {
 }
 
 static void print_status_line(const Editor *e, const char *mode_label){
-    size_t cap = ((size_t)DISPLAY_COLS > 0) ? (size_t)DISPLAY_COLS + 1 : 2;
-    char *bar = malloc(cap);
-    if (!bar) return;
+    if(!e) return;
 
     const char *name = (e->filename != NULL && e->filename[0] != '\0')? 
         e->filename: "[No Name]";
 
     const char *mod = e->modified ? " [+]" : "";
-    const char *msg = e->message ? e->message : "";
+    const char *msg = e->message;
 
-    int max_cols = ((size_t)DISPLAY_COLS > 1) ? ((size_t)DISPLAY_COLS - 1) : 1;
+    size_t cap = strlen(mode_label) + strlen(name) + strlen(mod) + sizeof(e->message) + 64;    
+    char *bar = malloc(cap);
+    if (!bar) return;
+
+    int max_cols = (DISPLAY_COLS > 1) ? (DISPLAY_COLS - 1) : 1;
 
     snprintf(bar, cap, "-- %s -- %s%s (%d,%d) %s",
              mode_label, name, mod, e->row + 1, e->col + 1, msg);
@@ -118,8 +118,8 @@ void display_draw(const Editor *e){
 
     //if the user wants to move the cursor accross the screen
     //we keep cur_<r/c> within the range [0, rows-1]
-    int cur_r = clamp_int(e->row - e->top_row, 0, rows > 0 ? rows - 1 : 0);
-    int cur_c = clamp_int(e->col - e->left_col, 0, DISPLAY_COLS > 0 ? DISPLAY_COLS - 1 : 0);
+    int cur_r = clamp_int(e->row - e->top_row, 0, (rows > 0) ? rows - 1 : 0);
+    int cur_c = clamp_int(e->col - e->left_col, 0, (DISPLAY_COLS > 0) ? DISPLAY_COLS - 1 : 0);
     move_cursor(cur_r + 1, cur_c + 1);
     fflush(stdout);
 }
