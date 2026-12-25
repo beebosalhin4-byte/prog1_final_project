@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#define DISPLAY_ROWS 24
-#define DISPLAY_COLS 5
+#define DISPLAY_ROWS 5 //24 previously
+#define DISPLAY_COLS 80
 
 //e->left_col and e->top_row are the buffer indeces on the edges of the screen
 //e->col and e->row are the cursor jump
