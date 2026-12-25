@@ -1,13 +1,9 @@
 #include "vim_io.h"
 #include "display.h"
-#include "editor.h"
-#include "util.h"
-#include"command.h"
 #include"fileio.h"
-#include "undo.h"
-#include "normal.h"
 #include "insert.h"
-#include "buffer.h"
+#include"command.h"
+#include "normal.h"
 #include<limits.h>
 #include<math.h>
 #include<stdlib.h>
@@ -35,7 +31,7 @@ int main(int argc, char **argv){
     display_scroll_to_cursor(e);
     display_draw(e);
     int key= read_key();
-    
+
     if(e-> mode == MODE_NORMAL)
      normal_handle_key(e , key);
 
