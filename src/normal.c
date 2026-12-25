@@ -2,6 +2,7 @@
 #include "undo.h"
 #include "buffer.h"
 #include "vim_io.h"
+#include "normal.h"
 #include<limits.h>
 #include<math.h>
 #include<stdlib.h>
