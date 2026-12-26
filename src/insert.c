@@ -3,11 +3,6 @@
 #include "buffer.h"
 #include "vim_io.h"
 #include "insert.h"
-#include<limits.h>
-#include<math.h>
-#include<stdlib.h>
-#include<stdio.h>
-#include<string.h>
 
 void insert_handle_key(Editor*e ,int key){
 switch(key){
@@ -19,25 +14,28 @@ else {
 e->col=0;
 e->row++;
 e->modified=1;
+undo_mark_changed(&(e->undo));
 }
 break;
 }
 
 case VIM_KEY_BACKSPACE :{
-int len =buffer_line_len(&(e->buf) ,  e->row);
 if((e->col==0) && (e->row>0) ) {
+int len =buffer_line_len(&(e->buf) ,  e->row-1);
 if(buffer_join(&(e->buf) ,  e->row)== -1)
 editor_set_message(e,"ERROR: can not join lines");
 else {
 e->modified=1;
+undo_mark_changed(&(e->undo));
 e->col=len;
 e->row--;}
 }
-if(e->col>0) {
-if(buffer_delete_char(&(e->buf) ,  e->row, e->col)== -1)
+else if(e->col>0) {
+if(buffer_delete_char(&(e->buf) ,  e->row, e->col-1)== -1)
 editor_set_message(e,"ERROR: can not delete char");
 else {
 e->modified=1;
+undo_mark_changed(&(e->undo));
 e->col--;}
 }
 break;
@@ -51,10 +49,10 @@ undo_commit(&(e->undo));
 break;
 }
 default :
-if(!(key >= 32 || key <= 126)) break;
+if(!(key >= 32 && key <= 126)) break;
 if(buffer_insert_char(&(e->buf) ,  e->row, e->col , key )== -1)
 editor_set_message(e,"ERROR: can not insert char");
-else {e->col++; e->modified=1;}
+else {e->col++; e->modified=1;undo_mark_changed(&(e->undo));}
 break;
 }
 editor_clamp_cursor(e);
