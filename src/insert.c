@@ -49,7 +49,7 @@ undo_commit(&(e->undo));
 break;
 }
 default :
-if(!(key >= 32 && key <= 126)) break;
+if(!(key >= 32 || key <= 126)) break;
 if(buffer_insert_char(&(e->buf) ,  e->row, e->col , key )== -1)
 editor_set_message(e,"ERROR: can not insert char");
 else {e->col++; e->modified=1;undo_mark_changed(&(e->undo));}
