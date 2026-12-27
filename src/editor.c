@@ -18,7 +18,7 @@ e->filename=util_strdup(filename);
 if(e->filename==NULL)
 {return -1;}
 
-buffer_init(&(e->buf));
+buffer_init(&e->buf);
 undo_init(&(e->undo)); 
 
 

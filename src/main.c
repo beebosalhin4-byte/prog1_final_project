@@ -31,6 +31,7 @@ int main(int argc, char **argv){
     display_scroll_to_cursor(e);
     display_draw(e);
     int key= read_key();
+    if(key == VIM_KEY_EOF) break;
 
     if(e-> mode == MODE_NORMAL)
      normal_handle_key(e , key);
