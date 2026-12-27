@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
 //e->left_col and e->top_row are the buffer indeces on the edges of the screen
 //e->col and e->row are the cursor jump
 //cols(Screen wedth)=col-left_col +1 and same for the rows
@@ -47,7 +46,7 @@ static int clamp_int(int v, int lo, int hi) {
 
 static void print_status_line(const Editor *e, const char *mode_label){
     if(!e) return;
-
+    
     const char *name = (e->filename != NULL && e->filename[0] != '\0')? 
         e->filename: "[No Name]";
 
@@ -69,8 +68,10 @@ static void print_status_line(const Editor *e, const char *mode_label){
 
 void display_draw(const Editor *e){
     if(!e){return;}
+    int cmd_len = 0;
+    int cols= ((size_t)DISPLAY_COLS>1)? (size_t)DISPLAY_COLS -1: 1;
+
     int rows=(DISPLAY_ROWS >1)? DISPLAY_ROWS -1: 1;
-    clear_screen();
     for(int r=0;r<rows;r++){
         int file_row=e->top_row +r;
         move_cursor(r+1,1);
@@ -89,37 +90,53 @@ void display_draw(const Editor *e){
                 //remaining chars on  the line when starting to display from left_col
                 size_t avail = len -(size_t)e->left_col;
                 size_t n= avail < (size_t)DISPLAY_COLS? avail: (size_t)DISPLAY_COLS;
-                fwrite(line + e->left_col, 1, n, stdout);
+                //fwrite(line + e->left_col, 1, n, stdout);
+                for (size_t i = 0; i < n; i++) {
+                    unsigned char ch = (unsigned char)line[(size_t)e->left_col + i];
+                    putchar((ch >= 32 && ch < 127) ? ch : '?');
+}
             }
         }
         else{
             printf("~");
         }
+        printf("\033[K");
     }
     
     //status bar
     move_cursor(rows+1,1);
     switch(e->mode){
-        case 0: //normal
+        case MODE_NORMAL: //normal
             print_status_line(e, "NORMAL");
             break;
-        case 1: //insert
+        case MODE_INSERT: //insert
             print_status_line(e, "INSERT");
             break;
-        case 2: //command
-           {int len = clamp_int(e->cmd_len, 0, (int)sizeof(e->cmd) - 1);
-            int max_cmd = (DISPLAY_COLS > 2) ? (DISPLAY_COLS - 2) : 0;
-            if (len > max_cmd) len = max_cmd;
-            printf(":%.*s", len, e->cmd);
-            break;}
+        case MODE_COMMAND: //command
+            print_status_line(e, "COMMAND");
+            break;
         default:
+            print_status_line(e, "?");
             break;
     }
+    printf("\033[J");
 
-    //if the user wants to move the cursor accross the screen
-    //we keep cur_<r/c> within the range [0, rows-1]
+    move_cursor(rows + 2, 1);
+    if (e->mode == MODE_COMMAND) {
+        cmd_len = clamp_int(e->cmd_len, 0, (int)sizeof(e->cmd) - 1);
+        if (cmd_len > cols - 1) cmd_len = cols - 1;
+        printf(":%.*s", cmd_len, e->cmd);
+    } else {
+        printf("%.*s", cols, e->message);
+    }
+    printf("\033[K");
+
+    
+    if (e->mode == MODE_COMMAND) {
+        move_cursor(rows + 2, cmd_len + 2);
+    } else {
     int cur_r = clamp_int(e->row - e->top_row, 0, (rows > 0) ? rows - 1 : 0);
     int cur_c = clamp_int(e->col - e->left_col, 0, (DISPLAY_COLS > 0) ? DISPLAY_COLS - 1 : 0);
-    move_cursor(cur_r + 1, cur_c + 1);
+    move_cursor(cur_r + 1, cur_c + 1);}
     fflush(stdout);
 }
