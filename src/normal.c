@@ -1,8 +1,9 @@
 #include "editor.h"
 #include "undo.h"
+#include "normal.h"
 #include "buffer.h"
 #include "vim_io.h"
-#include "normal.h"
+
 
 void normal_handle_key(Editor*e ,int key){
 int was_pending = e->pending_d;
